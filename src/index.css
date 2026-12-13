@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #08070D;
+  --color-charcoal: #17131D;
+  --color-purple-deep: #30104F;
+  --color-magenta-neon: #FF32C8;
+  --color-gold-warm: #D9A441;
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --surface-canvas: #f4f0fa;
+  --surface-panel: rgba(255, 255, 255, 0.9);
+  --surface-elevated: rgba(244, 238, 252, 0.95);
+  --text-primary: #140f1f;
+  --text-secondary: #483c61;
+  --border-accent: rgba(126, 34, 206, 0.25);
+}
+
+.dark {
+  --surface-canvas: #08070d;
+  --surface-panel: rgba(14, 10, 22, 0.82);
+  --surface-elevated: rgba(23, 19, 29, 0.92);
+  --text-primary: #f5f2fa;
+  --text-secondary: #c9bedb;
+  --border-accent: rgba(217, 164, 65, 0.35);
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    transition: background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1), color 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.hero-chrome-title {
+  background: linear-gradient(180deg, #ffffff 0%, #dcd4eb 46%, #8d7aa8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html:not(.dark) .hero-chrome-title {
+  background: linear-gradient(180deg, #1b122b 0%, #442770 55%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-chrome-accent {
+  background: linear-gradient(180deg, #ffffff 0%, #f59fe2 44%, #d946ef 85%, #d9a441 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html:not(.dark) .hero-chrome-accent {
+  background: linear-gradient(180deg, #7e22ce 0%, #c026d3 60%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes floatChip {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.float-gentle {
+  animation: floatGentle 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+.float-slow {
+  animation: floatSlow 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+.float-chip {
+  animation: floatChip 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+.float-delay-1 {
+  animation-delay: -0.9s;
+}
+
+.float-delay-2 {
+  animation-delay: -1.8s;
+}
+
+.float-delay-3 {
+  animation-delay: -2.7s;
+}
+
+.float-gentle:hover,
+.float-gentle:focus-within,
+.float-slow:hover,
+.float-slow:focus-within,
+.float-chip:hover,
+.float-chip:focus-within {
+  animation-play-state: paused;
+}
+
+[data-reduced-motion="true"] .float-gentle,
+[data-reduced-motion="true"] .float-slow,
+[data-reduced-motion="true"] .float-chip {
+  animation: none !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
