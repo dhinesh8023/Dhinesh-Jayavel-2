@@ -10,6 +10,8 @@ import {
   getFrontCertificateIndex,
   computeHomeAboutDoorOpen,
   filterSkillsByCategory,
+  adaptCameraPoseForViewport,
+  shouldShowBackgroundPortrait,
 } from './cameraPath';
 
 test('interpolateCorridorPose hits exact section poses at normalized milestones', () => {
@@ -119,4 +121,23 @@ test('filterSkillsByCategory returns only matching category skills', () => {
     ['ml'],
   );
 });
+
+test('adaptCameraPoseForViewport keeps desktop unchanged and widens FOV / centers subject on portrait mobile', () => {
+  const desktopPose = adaptCameraPoseForViewport(SECTION_CAMERA_POSES.contact, 1.6);
+  assert.deepEqual(desktopPose, SECTION_CAMERA_POSES.contact);
+
+  const mobilePose = adaptCameraPoseForViewport(SECTION_CAMERA_POSES.contact, 390 / 844);
+  assert.ok(mobilePose.fov > SECTION_CAMERA_POSES.contact.fov + 8);
+  assert.ok(mobilePose.position.z > SECTION_CAMERA_POSES.contact.position.z);
+  assert.ok(Math.abs(mobilePose.target.x) < Math.abs(SECTION_CAMERA_POSES.contact.target.x));
+});
+
+test('shouldShowBackgroundPortrait hides 3D background portrait on mobile (< 1024px) and keeps it on desktop', () => {
+  assert.equal(shouldShowBackgroundPortrait(390), false);
+  assert.equal(shouldShowBackgroundPortrait(768), false);
+  assert.equal(shouldShowBackgroundPortrait(1023), false);
+  assert.equal(shouldShowBackgroundPortrait(1024), true);
+  assert.equal(shouldShowBackgroundPortrait(1440), true);
+});
+
 

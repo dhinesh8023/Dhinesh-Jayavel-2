@@ -19,6 +19,11 @@ import {
   unlockWithPasscode,
   verifyInboxBearerToken,
 } from './server/inboxAuth';
+import {
+  buildResumeResponseHeaders,
+  readResumeAsset,
+  RESUME_FILENAME,
+} from './server/resumeAsset';
 
 dotenv.config();
 
@@ -179,6 +184,30 @@ async function startServer() {
       return;
     }
     res.json({ ok: true });
+  });
+
+  app.get('/api/resume', (req, res) => {
+    const asset = readResumeAsset();
+    if (asset.ok === false) {
+      res.status(404).json({ ok: false, error: asset.error });
+      return;
+    }
+    const inlineView = req.query.view === '1' || req.query.view === 'true';
+    const headers = buildResumeResponseHeaders(inlineView, asset.buffer.byteLength);
+    res.set(headers);
+    res.status(200).send(asset.buffer);
+  });
+
+  app.get(`/assets/${RESUME_FILENAME}`, (req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    if (req.query.download === '1' || req.query.download === 'true') {
+      res.setHeader(
+        'Content-Disposition',
+        `attachment; filename="${RESUME_FILENAME}"; filename*=UTF-8''${encodeURIComponent(RESUME_FILENAME)}`,
+      );
+    }
+    next();
   });
 
   app.get('/api/health', (_req, res) => {

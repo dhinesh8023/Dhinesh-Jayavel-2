@@ -132,6 +132,39 @@ export function interpolateCorridorPose(scrollProgress: number): CameraPose {
 }
 
 /**
+ * Adapts a corridor or focus CameraPose for narrow portrait viewports (mobile / narrow tablets)
+ * so the 3D subject stays centered and unclipped while leaving desktop (aspect >= 0.85) untouched.
+ */
+export function adaptCameraPoseForViewport(pose: CameraPose, aspectRatio: number): CameraPose {
+  if (!Number.isFinite(aspectRatio) || aspectRatio >= 0.85) {
+    return pose;
+  }
+  const narrowFactor = clamp01((0.85 - Math.max(0.35, aspectRatio)) / 0.45);
+  return {
+    position: {
+      x: lerp(pose.position.x, 0.15, narrowFactor * 0.65),
+      y: pose.position.y + narrowFactor * 0.2,
+      z: pose.position.z + narrowFactor * 1.5,
+    },
+    target: {
+      x: lerp(pose.target.x, 0.15, narrowFactor * 0.72),
+      y: pose.target.y,
+      z: pose.target.z,
+    },
+    fov: pose.fov + narrowFactor * 14,
+  };
+}
+
+/**
+ * Hides the 3D background portrait stage on mobile/tablet viewports (< 1024px)
+ * where a dedicated portrait showcase is rendered between Home and About.
+ */
+export function shouldShowBackgroundPortrait(viewportWidth: number): boolean {
+  if (!Number.isFinite(viewportWidth)) return true;
+  return viewportWidth >= 1024;
+}
+
+/**
  * Computes dynamic 360-degree circular carousel radius & placement for N certificates.
  * Scales smoothly whether N = 8, 10, 20, or more so frames never intersect.
  */

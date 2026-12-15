@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import {
   createCitySkylineTexture,
   createCodeMonitorTexture,
   type ThemeMode,
 } from '../utils/webglSupport';
+import { shouldShowBackgroundPortrait } from '../utils/cameraPath';
 import type { PhotoThemeId } from '../utils/photoThemes';
 import { ThemedPhotoStage } from './ThemedPhotoStage';
 
@@ -22,6 +23,8 @@ export function GarageHeroZone({
   theme,
   homePhotoTheme,
 }: GarageHeroZoneProps) {
+  const { size } = useThree();
+  const showBackgroundPortrait = shouldShowBackgroundPortrait(size.width);
   const particlesRef = useRef<THREE.Points>(null);
   const goldRingMatRef = useRef<THREE.MeshStandardMaterial>(null);
   const magentaRingMatRef = useRef<THREE.MeshStandardMaterial>(null);
@@ -132,17 +135,19 @@ export function GarageHeroZone({
         })}
       </group>
 
-      {/* ========= DHINESH JAYAVEL THEMED 3D PORTRAIT STAGE (HOME ONLY) ========= */}
-      <group position={[0.1, 0.08, 0.05]}>
-        <ThemedPhotoStage
-          themeId={homePhotoTheme}
-          height={3.05}
-          isLight={isLight}
-          reducedMotion={reducedMotion}
-          orbitSpin
-          showHaloRing
-        />
-      </group>
+      {/* ========= DHINESH JAYAVEL THEMED 3D PORTRAIT STAGE (DESKTOP HOME ONLY) ========= */}
+      {showBackgroundPortrait && (
+        <group position={[0.1, 0.08, 0.05]}>
+          <ThemedPhotoStage
+            themeId={homePhotoTheme}
+            height={3.05}
+            isLight={isLight}
+            reducedMotion={reducedMotion}
+            orbitSpin
+            showHaloRing
+          />
+        </group>
+      )}
 
       {/* ========= DEVELOPER WORKSTATION (Dual-Monitor Code Rig) ========= */}
       <group ref={workstationRef} position={[3.95, 0, -2.55]} rotation={[0, -0.62, 0]}>

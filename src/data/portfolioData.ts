@@ -113,6 +113,7 @@ export const PROFILE = {
   ],
   photoUrl: '/assets/profile.jpg',
   resumeUrl: '/assets/Dhinesh_Jayavel_Resume.pdf',
+  resumeApiUrl: '/api/resume',
   resumeFilename: 'Dhinesh_Jayavel_Resume.pdf',
   email: 'dhineshjayavel35@gmail.com',
   phone: '+91 93639 30584',
@@ -263,6 +264,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     techStack: ['React', 'TypeScript', 'Node.js', 'AI Integration'],
     githubUrl: 'https://github.com/dhinesh8023/SIH-26190',
+    liveUrl: 'https://justicevault.ai.studio',
     accentColor: '#FF32C8',
   },
   {
@@ -363,6 +365,23 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['Figma', 'UI/UX Design', 'Wireframing', 'Prototyping'],
     availabilityNote: 'UI/UX design concept — case study prototype',
     accentColor: '#FF32C8',
+  },
+  {
+    id: 'jayavel-events-catering',
+    number: '08',
+    title: 'Jayavel Events & Catering',
+    subtitle: 'Wedding Events & Catering Booking Platform',
+    description:
+      'A responsive event management and catering showcase website highlighting wedding stage decorations, curated banquet menus, event service packages, and direct online booking.',
+    features: [
+      'Wedding stage decoration & event service showcase',
+      'Curated catering menus & customizable event packages',
+      'Direct event inquiry & booking workflow on Vercel',
+    ],
+    techStack: ['React', 'Tailwind CSS', 'Responsive UI', 'Vercel'],
+    githubUrl: 'https://github.com/dhinesh8023/Jayavel-event-decorators',
+    liveUrl: 'https://jayavel-events-caters-dpi.vercel.app/',
+    accentColor: '#D9A441',
   },
 ];
 

@@ -323,7 +323,7 @@ export function ServicesAndContactSections({
       <section
         id="services"
         aria-label="Services — 3D Developer Workspace"
-        className="relative min-h-screen flex items-center py-24 px-4 sm:px-6 lg:px-10 pointer-events-none"
+        className="relative min-h-screen scroll-mt-16 flex items-center pt-20 pb-16 lg:py-24 px-4 sm:px-6 lg:px-10 pointer-events-none"
       >
         <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-8 items-center">
           <motion.div
@@ -333,7 +333,7 @@ export function ServicesAndContactSections({
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
             className="lg:col-span-4 pointer-events-auto"
           >
-            <div className="float-gentle rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-6 shadow-xl">
+            <div className="float-gentle rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-4 sm:p-6 shadow-xl">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#140F1F] dark:text-white">
               My <span className="text-[#C026D3] dark:text-[#FF32C8]">Services</span>
             </h2>
@@ -392,7 +392,7 @@ export function ServicesAndContactSections({
                     <p className="font-mono text-[10px] text-[#B45309] dark:text-[#D9A441] tabular-nums">
                       {svc.number}
                     </p>
-                    <p className="text-xs font-semibold truncate">{svc.title}</p>
+                    <p className="text-xs font-semibold leading-snug line-clamp-2">{svc.title}</p>
                   </button>
                 );
               })}
@@ -402,10 +402,10 @@ export function ServicesAndContactSections({
               <button
                 type="button"
                 onClick={() => onInquireService(activeService.title)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-[#7E22CE] to-[#E11D9C] text-white hover:brightness-110 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-full text-xs font-semibold bg-gradient-to-r from-[#7E22CE] to-[#E11D9C] text-white hover:brightness-110 hover:-translate-y-0.5 transition-[transform,filter] duration-200 cursor-pointer whitespace-normal sm:whitespace-nowrap text-center"
               >
                 Inquire About {activeService.title}
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </button>
               <button
                 type="button"
@@ -426,7 +426,7 @@ export function ServicesAndContactSections({
       <section
         id="contact"
         aria-label="Contact — 3D Communication Space"
-        className="relative min-h-screen flex flex-col justify-between pt-24 pb-10 px-4 sm:px-6 lg:px-10 pointer-events-none"
+        className="relative min-h-screen scroll-mt-16 flex flex-col justify-between pt-20 pb-10 sm:pt-24 px-4 sm:px-6 lg:px-10 pointer-events-none"
       >
         <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-6 items-center my-auto">
           {/* Left Column: Verified Contact Info & Availability */}
@@ -437,7 +437,7 @@ export function ServicesAndContactSections({
             transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
             className="lg:col-span-4 pointer-events-auto"
           >
-            <div className="float-slow rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-6 shadow-xl">
+            <div className="float-slow rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-4 sm:p-6 shadow-xl">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#140F1F] dark:text-white">
               Get <span className="text-[#C026D3] dark:text-[#FF32C8]">In Touch</span>
             </h2>
@@ -517,7 +517,7 @@ export function ServicesAndContactSections({
             transition={{ duration: 0.6, delay: 0.08, ease: EASE_OUT_EXPO }}
             className="lg:col-span-4 pointer-events-auto"
           >
-            <div className="rounded-2xl bg-white/94 dark:bg-[#17131D]/92 border border-purple-300 dark:border-[#FF32C8]/45 p-5 sm:p-6 shadow-2xl">
+            <div className="rounded-2xl bg-white/94 dark:bg-[#17131D]/92 border border-purple-300 dark:border-[#FF32C8]/45 p-4 sm:p-6 shadow-2xl">
               {/* Direct Compose / Built-In Owner Inbox Toggle */}
               <div
                 role="tablist"
@@ -875,11 +875,11 @@ export function ServicesAndContactSections({
                   noValidate
                   className="space-y-2.5"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <h3 className="font-display text-lg font-bold text-[#140F1F] dark:text-white">
                       Send a Direct Message
                     </h3>
-                    <span className="font-mono text-[10px] text-[#B45309] dark:text-[#D9A441]">
+                    <span className="font-mono text-[10px] text-[#B45309] dark:text-[#D9A441] whitespace-nowrap">
                       Direct · No Redirect
                     </span>
                   </div>
@@ -920,7 +920,7 @@ export function ServicesAndContactSections({
                             type="button"
                             aria-pressed={active}
                             onClick={() => setChannel(item.id)}
-                            className={`px-2 py-1.5 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer truncate ${
+                            className={`px-1.5 sm:px-2 py-2 sm:py-1.5 min-h-[40px] flex items-center justify-center text-center leading-tight rounded-lg text-[11px] font-semibold border transition-[transform,border-color] duration-200 cursor-pointer ${
                               active
                                 ? 'border-[#FF32C8] bg-[#7E22CE] text-white shadow-sm'
                                 : 'border-purple-200 dark:border-[#30104F] bg-purple-50/70 dark:bg-[#08070D]/80 text-[#483C61] dark:text-[#C9BEDB] hover:border-[#FF32C8]'
@@ -1042,7 +1042,7 @@ export function ServicesAndContactSections({
         </div>
 
         {/* Clean Footer */}
-        <footer className="max-w-7xl mx-auto w-full mt-10 pt-5 border-t border-purple-200/80 dark:border-[#30104F]/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#483C61] dark:text-[#9D8EB8] pointer-events-auto xl:pr-56">
+        <footer className="max-w-7xl mx-auto w-full mt-10 pt-5 border-t border-purple-200/80 dark:border-[#30104F]/60 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left text-xs text-[#483C61] dark:text-[#9D8EB8] pointer-events-auto xl:pr-56">
           <p>© 2026 {PROFILE.fullName} · {PROFILE.educationBadge.program}</p>
           <div className="flex items-center gap-4">
             <span>{PROFILE.educationBadge.location}</span>

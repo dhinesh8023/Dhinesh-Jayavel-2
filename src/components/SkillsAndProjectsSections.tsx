@@ -63,7 +63,7 @@ export function SkillsAndProjectsSections({
       <section
         id="skills"
         aria-label="Skills — 3D Technology Universe"
-        className="relative min-h-screen flex items-center py-24 px-4 sm:px-6 lg:px-10 pointer-events-none"
+        className="relative min-h-screen scroll-mt-16 flex items-center pt-20 pb-16 lg:py-24 px-4 sm:px-6 lg:px-10 pointer-events-none"
       >
         <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-8 items-center">
           <motion.div
@@ -73,8 +73,8 @@ export function SkillsAndProjectsSections({
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
             className="lg:col-span-5 pointer-events-auto"
           >
-            <div className="rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-6 shadow-xl">
-            <div className="float-chip flex items-baseline justify-between gap-2">
+            <div className="rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-4 sm:p-6 shadow-xl">
+            <div className="float-chip flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#140F1F] dark:text-white">
                 My <span className="text-[#C026D3] dark:text-[#FF32C8]">Skills</span>
               </h2>
@@ -160,20 +160,20 @@ export function SkillsAndProjectsSections({
                     key={skill.id}
                     type="button"
                     onClick={() => onSelectSkill(skill)}
-                    className={`text-left px-3 py-2 rounded-lg border transition-[transform,border-color,box-shadow] duration-200 cursor-pointer ${
+                    className={`text-left px-2.5 sm:px-3 py-2.5 sm:py-2 min-h-[44px] sm:min-h-0 rounded-lg border transition-[transform,border-color,box-shadow] duration-200 cursor-pointer ${
                       isSelected
                         ? 'border-[#FF32C8] bg-purple-100 dark:bg-[#30104F]/60 text-[#140F1F] dark:text-white'
                         : 'border-purple-200/80 dark:border-[#30104F]/75 bg-white/80 dark:bg-[#17131D]/80 text-[#483C61] dark:text-[#C9BEDB] hover:border-[#FF32C8]/60 hover:text-[#140F1F] dark:hover:text-white'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold truncate">{skill.name}</span>
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="text-[11px] sm:text-xs font-semibold truncate">{skill.name}</span>
                       {typeof skill.proficiency === 'number' ? (
-                        <span className="font-mono text-[11px] text-[#B45309] dark:text-[#D9A441] tabular-nums">
+                        <span className="font-mono text-[10px] sm:text-[11px] text-[#B45309] dark:text-[#D9A441] tabular-nums shrink-0">
                           {skill.proficiency}%
                         </span>
                       ) : (
-                        <span className="font-mono text-[10px] text-[#7E22CE] dark:text-[#A99DC0]">
+                        <span className="font-mono text-[10px] text-[#7E22CE] dark:text-[#A99DC0] shrink-0">
                           {skill.category.split(' ')[0]}
                         </span>
                       )}
@@ -193,7 +193,7 @@ export function SkillsAndProjectsSections({
       <section
         id="projects"
         aria-label="Projects — Interactive 3D Project Showroom"
-        className="relative min-h-screen flex flex-col justify-between py-24 px-4 sm:px-6 lg:px-10 pointer-events-none"
+        className="relative min-h-screen scroll-mt-16 flex flex-col justify-between pt-20 pb-16 lg:py-24 px-4 sm:px-6 lg:px-10 pointer-events-none"
       >
         <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-6 items-start">
           <motion.div
@@ -203,7 +203,7 @@ export function SkillsAndProjectsSections({
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
             className="lg:col-span-4 pointer-events-auto"
           >
-            <div className="rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-6 shadow-xl">
+            <div className="rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-4 sm:p-6 shadow-xl">
             <h2 className="float-chip font-display text-3xl sm:text-4xl font-bold text-[#140F1F] dark:text-white">
               My <span className="text-[#C026D3] dark:text-[#FF32C8]">Projects</span>
             </h2>
@@ -331,7 +331,7 @@ export function SkillsAndProjectsSections({
                       Stack: {activeProject.techStack.join(' · ')}
                     </p>
                   </div>
-                  <div className="md:col-span-4 flex flex-wrap items-center justify-end gap-2.5">
+                  <div className="md:col-span-4 flex flex-wrap items-center justify-start md:justify-end gap-2.5">
                     {activeProject.githubUrl && (
                       <a
                         href={activeProject.githubUrl}
@@ -365,24 +365,16 @@ export function SkillsAndProjectsSections({
             )}
           </AnimatePresence>
 
-          {/* Horizontal 7-Project Showroom Selector Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+          {/* Horizontal Project Showroom Selector Strip (Swipeable row on mobile, 4/8-col grid on sm/lg) */}
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-2 sm:pb-0 sm:grid sm:grid-cols-4 lg:grid-cols-8">
             {PROJECTS.map((project, idx) => {
               const isSelected = selectedProjectIndex === idx;
-              const delayCls =
-                idx % 4 === 1
-                  ? 'float-delay-1'
-                  : idx % 4 === 2
-                    ? 'float-delay-2'
-                    : idx % 4 === 3
-                      ? 'float-delay-3'
-                      : '';
               return (
                 <button
                   key={project.id}
                   type="button"
                   onClick={() => onSelectProject(isSelected ? null : idx)}
-                  className={`text-left p-3 rounded-xl border transition-[transform,border-color,box-shadow] duration-200 cursor-pointer ${
+                  className={`w-[164px] shrink-0 snap-start sm:w-auto text-left p-3 rounded-xl border transition-[transform,border-color,box-shadow] duration-200 cursor-pointer ${
                     isSelected
                       ? 'border-[#FF32C8] bg-purple-100 dark:bg-[#30104F]/65 text-[#140F1F] dark:text-white'
                       : 'border-purple-200 dark:border-[#30104F]/80 bg-white/90 dark:bg-[#08070D]/88 text-[#483C61] dark:text-[#C9BEDB] hover:border-[#FF32C8]'

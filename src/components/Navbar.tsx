@@ -114,7 +114,7 @@ export function Navbar({
       {mobileOpen && (
         <nav
           aria-label="Mobile Portfolio Navigation"
-          className="lg:hidden bg-white/96 dark:bg-[#08070D]/96 border-b border-purple-200 dark:border-[#30104F] px-6 py-4 grid grid-cols-2 gap-2"
+          className="lg:hidden bg-white/96 dark:bg-[#08070D]/96 border-b border-purple-200 dark:border-[#30104F] px-4 sm:px-6 py-4 grid grid-cols-2 gap-2 max-h-[calc(100dvh-4rem)] overflow-y-auto"
         >
           {SECTIONS.map((sec) => {
             const isActive = activeSection === sec.id;
@@ -123,7 +123,7 @@ export function Navbar({
                 key={sec.id}
                 type="button"
                 onClick={() => handleSelect(sec.id)}
-                className={`text-left px-3.5 py-2.5 rounded-lg text-sm font-medium border transition-[transform,border-color] duration-200 cursor-pointer ${
+                className={`text-left px-3.5 py-2.5 min-h-[44px] flex items-center rounded-lg text-sm font-medium border transition-[transform,border-color] duration-200 cursor-pointer ${
                   isActive
                     ? 'border-[#FF32C8] bg-purple-100 dark:bg-[#30104F]/50 text-[#140F1F] dark:text-white'
                     : 'border-purple-200 dark:border-[#30104F]/50 bg-purple-50/70 dark:bg-[#17131D] text-[#483C61] dark:text-[#C9BEDB] hover:text-[#140F1F] dark:hover:text-white'
@@ -132,7 +132,7 @@ export function Navbar({
                 <span className="font-mono text-xs text-[#B45309] dark:text-[#D9A441] mr-2 tabular-nums">
                   0{sec.index + 1}
                 </span>
-                {sec.label}
+                <span className="truncate">{sec.label}</span>
               </button>
             );
           })}

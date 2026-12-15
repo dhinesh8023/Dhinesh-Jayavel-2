@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { CertificateItem, SkillItem } from '../data/portfolioData';
 import {
+  adaptCameraPoseForViewport,
   getProjectFocusPose,
   interpolateCorridorPose,
   ZONE_Z_POSITIONS,
@@ -159,7 +160,7 @@ function CameraRig({
   reducedMotion: boolean;
   isSoftwareGl: boolean;
 }) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const initializedRef = useRef(false);
 
   useFrame((_state, delta) => {
@@ -176,6 +177,9 @@ function CameraRig({
         fov: 36,
       };
     }
+
+    const viewportAspect = size.height > 0 ? size.width / size.height : 1.6;
+    desired = adaptCameraPoseForViewport(desired, viewportAspect);
 
     if (reducedMotion) {
       _smoothedPointer.x = 0;

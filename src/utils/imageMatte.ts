@@ -408,3 +408,56 @@ export function loadKeyedDarkPortraitTexture(
   return promise;
 }
 
+const cachedDataUrls = new Map<string, Promise<string>>();
+
+export function loadKeyedDarkPortraitDataUrl(url: string): Promise<string> {
+  const existing = cachedDataUrls.get(url);
+  if (existing) return existing;
+
+  const promise = new Promise<string>((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+
+        const srcCanvas = document.createElement('canvas');
+        srcCanvas.width = w;
+        srcCanvas.height = h;
+        const srcCtx = srcCanvas.getContext('2d');
+        if (!srcCtx) {
+          reject(new Error('2D context unavailable'));
+          return;
+        }
+        srcCtx.drawImage(img, 0, 0, w, h);
+
+        const imgData = srcCtx.getImageData(0, 0, w, h);
+        const bounds = removeDarkBackdrop(imgData.data, w, h, 18, 16);
+        srcCtx.putImageData(imgData, 0, 0);
+
+        const padX = 8;
+        const padTop = 8;
+        const sx = Math.max(0, bounds.minX - padX);
+        const sy = Math.max(0, bounds.minY - padTop);
+        const sw = Math.min(w - sx, bounds.trimmedWidth + padX * 2);
+        const sh = Math.min(h - sy, bounds.trimmedHeight + padTop);
+
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = sw;
+        outCanvas.height = sh;
+        const outCtx = outCanvas.getContext('2d')!;
+        outCtx.drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+
+        resolve(outCanvas.toDataURL('image/png'));
+      } catch (err) {
+        reject(err);
+      }
+    };
+    img.onerror = () => reject(new Error(`Failed to load portrait image: ${url}`));
+    img.src = url;
+  });
+
+  cachedDataUrls.set(url, promise);
+  return promise;
+}

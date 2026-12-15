@@ -66,7 +66,7 @@ export function EducationAndCertificatesSections({
       <section
         id="education"
         aria-label="Education — 3D Road Timeline"
-        className="relative min-h-screen flex items-center py-24 px-4 sm:px-6 lg:px-10 pointer-events-none"
+        className="relative min-h-screen scroll-mt-16 flex items-center pt-20 pb-16 lg:py-24 px-4 sm:px-6 lg:px-10 pointer-events-none"
       >
         <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-8 items-center">
           <motion.div
@@ -76,7 +76,7 @@ export function EducationAndCertificatesSections({
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
             className="lg:col-span-5 pointer-events-auto"
           >
-            <div className="rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-5 shadow-xl">
+            <div className="rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-4 sm:p-5 shadow-xl">
             <h2 className="float-chip font-display text-3xl sm:text-4xl font-bold text-[#140F1F] dark:text-white">
               My <span className="text-[#C026D3] dark:text-[#FF32C8]">Education</span>
             </h2>
@@ -161,7 +161,7 @@ export function EducationAndCertificatesSections({
       <section
         id="certificates"
         aria-label="Certificates — 360° Automatic 3D Certificate Gallery"
-        className="relative min-h-screen flex flex-col justify-between py-24 px-4 sm:px-6 lg:px-10 pointer-events-none"
+        className="relative min-h-screen scroll-mt-16 flex flex-col justify-between pt-20 pb-16 lg:py-24 px-4 sm:px-6 lg:px-10 pointer-events-none"
       >
         <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-6 items-start">
           <motion.div
@@ -171,7 +171,7 @@ export function EducationAndCertificatesSections({
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
             className="lg:col-span-4 pointer-events-auto"
           >
-            <div className="rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-6 shadow-xl">
+            <div className="rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-4 sm:p-6 shadow-xl">
             <h2 className="float-chip font-display text-3xl sm:text-4xl font-bold text-[#C026D3] dark:text-[#FF32C8]">
               Certificates
             </h2>
@@ -217,7 +217,7 @@ export function EducationAndCertificatesSections({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 10, scale: 0.985 }}
                 transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
-                className="rounded-2xl bg-white/96 dark:bg-[#08070D]/95 border border-purple-200 dark:border-[#D9A441]/50 p-5 shadow-2xl"
+                className="rounded-2xl bg-white/96 dark:bg-[#08070D]/95 border border-purple-200 dark:border-[#D9A441]/50 p-4 sm:p-5 shadow-2xl"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <h3 className="font-display text-lg font-bold text-[#140F1F] dark:text-white">
@@ -249,7 +249,7 @@ export function EducationAndCertificatesSections({
                     </button>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-[50vh] overflow-y-auto pr-1">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-h-[48dvh] overflow-y-auto pr-1">
                   {indexedCertificates.map(({ cert, originalIdx }) => (
                     <button
                       key={cert.id}
@@ -383,18 +383,18 @@ export function EducationAndCertificatesSections({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
-              className="relative w-full max-w-4xl rounded-2xl bg-white dark:bg-[#17131D] border border-purple-300 dark:border-[#D9A441] p-5 sm:p-7 shadow-2xl"
+              className="relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto rounded-2xl bg-white dark:bg-[#17131D] border border-purple-300 dark:border-[#D9A441] p-4 sm:p-7 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-purple-200 dark:border-[#30104F]">
-                <div>
+              <div className="flex items-start justify-between gap-3 pb-3 sm:pb-4 border-b border-purple-200 dark:border-[#30104F]">
+                <div className="min-w-0">
                   <p className="font-mono text-xs text-[#B45309] dark:text-[#D9A441]">
                     {inspectedCertificate.category} · {inspectedCertificate.date}
                   </p>
-                  <h3 className="font-display text-2xl font-bold text-[#140F1F] dark:text-white mt-0.5">
+                  <h3 className="font-display text-lg sm:text-2xl font-bold text-[#140F1F] dark:text-white mt-0.5">
                     {inspectedCertificate.title}
                   </h3>
-                  <p className="text-sm text-[#9333EA] dark:text-[#FF32C8]">
+                  <p className="text-xs sm:text-sm text-[#9333EA] dark:text-[#FF32C8]">
                     {inspectedCertificate.provider}
                   </p>
                 </div>
@@ -402,19 +402,19 @@ export function EducationAndCertificatesSections({
                   type="button"
                   onClick={onCloseCertificateModal}
                   aria-label="Close certificate preview"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-purple-300 dark:border-[#30104F] bg-purple-50 dark:bg-[#08070D] text-[#140F1F] dark:text-white hover:border-[#FF32C8] cursor-pointer"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border border-purple-300 dark:border-[#30104F] bg-purple-50 dark:bg-[#08070D] text-[#140F1F] dark:text-white hover:border-[#FF32C8] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                   Close
                 </button>
               </div>
 
-              <div className="mt-5 rounded-xl bg-purple-50 dark:bg-[#08070D] border border-purple-200 dark:border-[#30104F] flex items-center justify-center max-h-[68vh] overflow-hidden">
+              <div className="mt-4 sm:mt-5 rounded-xl bg-purple-50 dark:bg-[#08070D] border border-purple-200 dark:border-[#30104F] flex items-center justify-center max-h-[56dvh] sm:max-h-[66vh] overflow-hidden">
                 <img
                   src={inspectedCertificate.imageUrl}
                   alt={`${inspectedCertificate.title} — ${inspectedCertificate.provider}`}
                   referrerPolicy="no-referrer"
-                  className="max-h-[66vh] w-auto object-contain"
+                  className="max-h-[54dvh] sm:max-h-[65vh] w-auto object-contain"
                 />
               </div>
 
