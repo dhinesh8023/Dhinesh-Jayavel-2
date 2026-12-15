@@ -1,33 +1,93 @@
-# Dhinesh Jayavel — 3D Automotive Developer Portfolio
+# Dhinesh Jayavel | 3D Developer Portfolio
 
-Interactive 3D automotive developer portfolio built with React, Vite, Three.js, React Three Fiber, Drei, GSAP ScrollTrigger, and Tailwind CSS.
+An immersive, interactive 3D automotive-themed portfolio website showcasing my journey as a B.Tech Information Technology student, Full Stack Developer, and UI/UX Designer.
 
-## Folder Structure
+Designed with a cinematic environment, modern animations, and interactive 3D elements to showcase my skills, projects, achievements, and development journey.
 
-- `src/data/portfolioData.ts` — Verified profile, skills, 7 featured projects, 6 mini-projects, education milestones, 8 certificates, and services.
-- `src/utils/cameraPath.ts` — Continuous 8-zone camera interpolation (zoom-in / zoom-out corridor), 360° carousel sizing, and showroom transforms.
-- `src/scene/` — Modular Three.js / React Three Fiber 3D zones (`GarageHeroZone`, `ProfileAndSkillsZones`, `ProjectsAndRoadZones`, `CertificatesGallery3D`, `ServicesAndContactZones`, `AutomotiveUniverseCanvas`).
-- `src/components/` — Accessible DOM overlays, floating navigation bar, certificate modal preview, and validated contact form.
-- `public/assets/` — Real profile photograph, downloadable resume PDF, 8 certificate images, and mini-project screenshots.
-- `server.ts` & `api/contact.ts` — Express dev/prod server and Vercel serverless handler for `/api/contact`.
+## Live Portfolio
 
-## Adding More Certificates Dynamically
+Website: https://dhinesh-jayavel-2.vercel.app/
 
-1. Place new certificate images inside `public/assets/certs/`.
-2. Add entries to the `CERTIFICATES` array in `src/data/portfolioData.ts`.
-3. The 360° 3D Certificate Gallery (`CertificatesGallery3D.tsx`) automatically recalculates radius and angular spacing for any number of certificates (8, 10, 20, or more).
+## Project Highlights
 
-## Local Development & Build Commands
+- Immersive 3D automotive-themed environment.
+- Interactive camera zoom-in and zoom-out experience.
+- Cinematic transitions and smooth animations.
+- Modern purple, neon pink, and golden color theme.
+- Interactive 3D project showcase.
+- Circular certificate gallery with preview experience.
+- Responsive and visually engaging interface.
+- Single-page portfolio with smooth navigation.
 
-```bash
-npm install
-npm run dev
-npm run build
-npm run lint
-```
+## Portfolio Sections
 
-## Vercel Deployment
+- Home – Introduction and professional identity.
+- About Me – Education, background, and career goals.
+- Skills – Technical skills and development tools.
+- Projects – Real-world projects and applications.
+- Mini Projects – Smaller development experiments.
+- Certificates – Certifications and achievements.
+- Education – Academic background.
+- Services – Development and design services.
+- Contact – Contact information and social profiles.
 
-1. Push the repository to GitHub.
-2. Import the project into Vercel (`framework: Vite`, `buildCommand: npm run build`, `outputDirectory: dist`).
-3. Optionally configure `FORMSPREE_ENDPOINT` or `CONTACT_WEBHOOK_URL` in Vercel Environment Variables to forward `/api/contact` submissions directly to your email service.
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- React.js (if used)
+- Three.js / WebGL (if used)
+- Vercel
+
+## Technical Skills
+
+**Frontend:** HTML, CSS, JavaScript, React.js
+
+**Backend:** Node.js, Express.js
+
+**Database:** SQL, MongoDB
+
+**Programming:** Java, Python
+
+**Tools:** Git, GitHub, VS Code, Figma, Postman
+
+**Design:** UI/UX Design, Responsive Web Design, 3D Web Experiences
+
+## Project Objective
+
+To build a unique personal portfolio that goes beyond traditional website layouts by combining web development, 3D environments, interactive animations, and creative UI/UX design.
+
+## What I Learned
+
+- Creating immersive web experiences.
+- Designing interactive user interfaces.
+- Implementing animations and transitions.
+- Improving responsive website design.
+- Showcasing projects through creative layouts.
+- Deploying websites using Vercel.
+
+## Future Enhancements
+
+- Advanced 3D interactions.
+- More immersive project demonstrations.
+- Improved mobile 3D experience.
+- Additional animations and visual effects.
+
+## About Me
+
+**Dhinesh Jayavel**
+
+B.Tech Information Technology Student | Full Stack Developer | UI/UX Designer | AI Enthusiast
+
+Location: Coimbatore, Tamil Nadu, India
+
+GitHub: https://github.com/Dhinesh8023
+
+Portfolio: https://dhinesh-jayavel-2.vercel.app/
+
+---
+
+If you like my portfolio, feel free to explore my projects and give this repository a star.
+
+**Built with creativity, passion, and continuous learning.**
