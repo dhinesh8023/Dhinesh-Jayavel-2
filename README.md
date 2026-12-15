@@ -82,7 +82,7 @@ B.Tech Information Technology Student | Full Stack Developer | UI/UX Designer | 
 
 Location: Coimbatore, Tamil Nadu, India
 
-GitHub: https://github.com/Dhinesh8023
+LinkedIn : https://www.linkedin.com/in/dhinesh-j-129a66315/
 
 Portfolio: https://dhinesh-jayavel-2.vercel.app/
 
