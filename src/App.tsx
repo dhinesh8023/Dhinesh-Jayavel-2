@@ -24,8 +24,10 @@ import {
   type ThemeMode,
 } from './utils/webglSupport';
 import {
+  filterCertificatesByCategory,
   filterSkillsByCategory,
   quinticEase,
+  type CertificateCategoryFilter,
   type SkillCategoryFilter,
 } from './utils/cameraPath';
 import {
@@ -89,7 +91,9 @@ export default function App() {
   const [projectOpenedAtMs, setProjectOpenedAtMs] = useState<number | null>(null);
   const [projectReturnRemainingSec, setProjectReturnRemainingSec] = useState(0);
 
-  // Certificates 360 gallery: fully automatic rotation; manual stop auto-resumes after 5s
+  // Certificates 360 gallery: synced category filter + automatic rotation (manual stop auto-resumes after 5s)
+  const [certCategoryFilter, setCertCategoryFilter] =
+    useState<CertificateCategoryFilter>('All');
   const [activeCertIndex, setActiveCertIndex] = useState(0);
   const [targetCertIndex, setTargetCertIndex] = useState(0);
   const [certModalIndex, setCertModalIndex] = useState<number | null>(null);
@@ -97,6 +101,11 @@ export default function App() {
   const [certStoppedAtMs, setCertStoppedAtMs] = useState<number | null>(null);
   const [certResumeRemainingSec, setCertResumeRemainingSec] = useState(0);
   const [certSpinPulse, setCertSpinPulse] = useState(0);
+
+  const filteredCertificates = useMemo(
+    () => filterCertificatesByCategory(CERTIFICATES, certCategoryFilter),
+    [certCategoryFilter],
+  );
 
   const [selectedServiceIndex, setSelectedServiceIndex] = useState(0);
   const [contactSubjectPreset, setContactSubjectPreset] = useState('');
@@ -492,21 +501,35 @@ export default function App() {
     });
   }, []);
 
+  const handleChangeCertCategoryFilter = useCallback(
+    (nextFilter: CertificateCategoryFilter) => {
+      setCertCategoryFilter(nextFilter);
+      setActiveCertIndex(0);
+      setTargetCertIndex(0);
+      setCertModalIndex(null);
+    },
+    [],
+  );
+
   const handlePrevCert = useCallback(() => {
-    const next = (activeCertIndex - 1 + CERTIFICATES.length) % CERTIFICATES.length;
+    const count = Math.max(1, filteredCertificates.length);
+    const current = Math.min(activeCertIndex, count - 1);
+    const next = (current - 1 + count) % count;
     setTargetCertIndex(next);
     setActiveCertIndex(next);
     pauseCertificatesForFiveSeconds();
     if (certModalIndex !== null) setCertModalIndex(next);
-  }, [activeCertIndex, certModalIndex, pauseCertificatesForFiveSeconds]);
+  }, [activeCertIndex, certModalIndex, filteredCertificates.length, pauseCertificatesForFiveSeconds]);
 
   const handleNextCert = useCallback(() => {
-    const next = (activeCertIndex + 1) % CERTIFICATES.length;
+    const count = Math.max(1, filteredCertificates.length);
+    const current = Math.min(activeCertIndex, count - 1);
+    const next = (current + 1) % count;
     setTargetCertIndex(next);
     setActiveCertIndex(next);
     pauseCertificatesForFiveSeconds();
     if (certModalIndex !== null) setCertModalIndex(next);
-  }, [activeCertIndex, certModalIndex, pauseCertificatesForFiveSeconds]);
+  }, [activeCertIndex, certModalIndex, filteredCertificates.length, pauseCertificatesForFiveSeconds]);
 
   const handleFocusCert = useCallback(
     (index: number) => {
@@ -587,8 +610,12 @@ export default function App() {
   const nextSection = activeIdx < SECTIONS.length - 1 ? SECTIONS[activeIdx + 1] : null;
   const currentSectionInfo = SECTIONS[activeIdx] || SECTIONS[0];
 
+  const safeActiveCertIndex = Math.min(
+    activeCertIndex,
+    Math.max(0, filteredCertificates.length - 1),
+  );
   const inspectedCertificate =
-    certModalIndex !== null ? CERTIFICATES[certModalIndex] || null : null;
+    certModalIndex !== null ? filteredCertificates[certModalIndex] || null : null;
 
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
@@ -617,7 +644,7 @@ export default function App() {
             selectedSkillId={selectedSkill?.id || null}
             onSelectSkill={setSelectedSkill}
             onSelectProject={handleSelectProject}
-            certificates={CERTIFICATES}
+            certificates={filteredCertificates}
             targetCertIndex={targetCertIndex}
             certModalOpen={certModalIndex !== null}
             autoSpinCerts={autoSpinCerts}
@@ -690,7 +717,10 @@ export default function App() {
           />
 
           <EducationAndCertificatesSections
-            activeCertIndex={activeCertIndex}
+            filteredCertificates={filteredCertificates}
+            certCategoryFilter={certCategoryFilter}
+            onChangeCertCategoryFilter={handleChangeCertCategoryFilter}
+            activeCertIndex={safeActiveCertIndex}
             autoSpin={autoSpinCerts}
             resumeRemainingSec={certResumeRemainingSec}
             onToggleAutoSpin={handleToggleAutoSpin}

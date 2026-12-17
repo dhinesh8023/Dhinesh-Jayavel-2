@@ -291,3 +291,13 @@ export function filterSkillsByCategory<T extends { category: string }>(
   return skills.filter((s) => s.category === filter);
 }
 
+export type CertificateCategoryFilter = 'All' | 'Internship' | 'Course' | 'Hackathon' | 'Workshop';
+
+export function filterCertificatesByCategory<T extends { category: string }>(
+  certificates: T[],
+  filter: CertificateCategoryFilter,
+): T[] {
+  if (filter === 'All') return certificates;
+  return certificates.filter((c) => c.category === filter);
+}
+

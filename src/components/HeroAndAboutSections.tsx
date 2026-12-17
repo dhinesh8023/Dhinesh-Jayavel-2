@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
@@ -31,7 +31,6 @@ import {
   triggerResumeDownload,
   type ResumeDownloadResult,
 } from '../utils/resumeDownload';
-import { loadKeyedDarkPortraitDataUrl } from '../utils/imageMatte';
 
 const MOBILE_PORTRAIT_THEME_CLASSES: Record<
   PhotoThemeId,
@@ -89,23 +88,8 @@ export function HeroAndAboutSections({
   const [showFullHighlights, setShowFullHighlights] = useState(true);
   const [downloadingResume, setDownloadingResume] = useState(false);
   const [resumeStatus, setResumeStatus] = useState<ResumeDownloadResult | null>(null);
-  const [keyedPortraitSrc, setKeyedPortraitSrc] = useState<string | null>(null);
   const activeHomeTheme = getPhotoThemeConfig(homePhotoTheme);
   const mobileThemeClasses = MOBILE_PORTRAIT_THEME_CLASSES[homePhotoTheme];
-
-  useEffect(() => {
-    let active = true;
-    loadKeyedDarkPortraitDataUrl(PROFILE.photoUrl)
-      .then((dataUrl) => {
-        if (active) setKeyedPortraitSrc(dataUrl);
-      })
-      .catch(() => {
-        // Fallback to raw portrait image if canvas keying fails
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const handleDownloadResume = async (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -414,20 +398,12 @@ export function HeroAndAboutSections({
             </p>
           </div>
 
-          {/* Portrait Stage with Glowing Concentric Halo */}
-          <div className="relative pt-4 px-4 flex flex-col items-center justify-end overflow-hidden">
-            <div
-              aria-hidden="true"
-              className={`absolute top-12 w-56 h-56 rounded-full border-2 ${mobileThemeClasses.ringBorder} opacity-75`}
-            />
-            <div
-              aria-hidden="true"
-              className={`absolute top-9 w-64 h-64 rounded-full border ${mobileThemeClasses.rimBorder} opacity-45`}
-            />
+          {/* Framed Portrait Stage */}
+          <div className="relative p-3 flex flex-col items-center justify-center overflow-hidden">
             <img
-              src={keyedPortraitSrc || PROFILE.photoUrl}
+              src={PROFILE.photoUrl}
               alt="Dhinesh Jayavel — Full Stack Developer portrait"
-              className="relative z-10 h-[330px] sm:h-[370px] w-auto object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.75)] select-none"
+              className={`relative z-10 w-full aspect-[3/4] object-cover object-top rounded-xl border ${mobileThemeClasses.ringBorder} shadow-2xl select-none`}
             />
           </div>
 

@@ -144,7 +144,7 @@ export function GarageHeroZone({
             isLight={isLight}
             reducedMotion={reducedMotion}
             orbitSpin
-            showHaloRing
+            showHaloRing={false}
           />
         </group>
       )}

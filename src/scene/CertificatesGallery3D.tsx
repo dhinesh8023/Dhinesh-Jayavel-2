@@ -84,6 +84,12 @@ export function CertificatesGallery3D({
   const lastReportedFrontRef = useRef(0);
   const lastTargetIndexPropRef = useRef(targetCertIndex);
   const lastSpinPulseRef = useRef(spinPulse);
+  const textureCacheRef = useRef<Map<string, THREE.Texture>>(new Map());
+  const certsKey = useMemo(
+    () => certificates.map((c) => c.id).join('|'),
+    [certificates],
+  );
+  const lastCertsKeyRef = useRef(certsKey);
 
   const layout = useMemo(
     () => computeCarouselLayout(certificates.length),
@@ -102,12 +108,36 @@ export function CertificatesGallery3D({
   }, [fallbackTextures]);
 
   useEffect(() => {
+    const cache = textureCacheRef.current;
+    return () => {
+      cache.forEach((t) => t.dispose());
+      cache.clear();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (lastCertsKeyRef.current !== certsKey) {
+      lastCertsKeyRef.current = certsKey;
+      rotationYRef.current = 0;
+      manualTargetAngleRef.current = null;
+      velocityRef.current = 0;
+      lastTargetIndexPropRef.current = 0;
+      lastReportedFrontRef.current = 0;
+      invalidate();
+    }
+  }, [certsKey, invalidate]);
+
+  useEffect(() => {
     let mounted = true;
     const loader = new THREE.TextureLoader();
     const maxAniso = Math.min(gl.capabilities.getMaxAnisotropy(), 8);
-    const created: THREE.Texture[] = [];
 
     certificates.forEach((cert) => {
+      const existing = textureCacheRef.current.get(cert.id);
+      if (existing) {
+        setLoadedTextures((prev) => (prev[cert.id] ? prev : { ...prev, [cert.id]: existing }));
+        return;
+      }
       loader.load(
         cert.imageUrl,
         (tex) => {
@@ -118,7 +148,7 @@ export function CertificatesGallery3D({
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.anisotropy = maxAniso;
           tex.needsUpdate = true;
-          created.push(tex);
+          textureCacheRef.current.set(cert.id, tex);
           setLoadedTextures((prev) => ({ ...prev, [cert.id]: tex }));
           invalidate();
         },
@@ -129,7 +159,6 @@ export function CertificatesGallery3D({
 
     return () => {
       mounted = false;
-      created.forEach((t) => t.dispose());
     };
   }, [certificates, gl, invalidate]);
 

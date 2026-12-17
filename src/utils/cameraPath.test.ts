@@ -10,6 +10,7 @@ import {
   getFrontCertificateIndex,
   computeHomeAboutDoorOpen,
   filterSkillsByCategory,
+  filterCertificatesByCategory,
   adaptCameraPoseForViewport,
   shouldShowBackgroundPortrait,
 } from './cameraPath';
@@ -138,6 +139,33 @@ test('shouldShowBackgroundPortrait hides 3D background portrait on mobile (< 102
   assert.equal(shouldShowBackgroundPortrait(1023), false);
   assert.equal(shouldShowBackgroundPortrait(1024), true);
   assert.equal(shouldShowBackgroundPortrait(1440), true);
+});
+
+test('filterCertificatesByCategory returns all or only matching category certificates', () => {
+  const sample = [
+    { id: 'c1', category: 'Internship' },
+    { id: 'c2', category: 'Internship' },
+    { id: 'c3', category: 'Course' },
+    { id: 'c4', category: 'Hackathon' },
+    { id: 'c5', category: 'Workshop' },
+  ];
+  assert.equal(filterCertificatesByCategory(sample, 'All').length, 5);
+  assert.deepEqual(
+    filterCertificatesByCategory(sample, 'Internship').map((c) => c.id),
+    ['c1', 'c2'],
+  );
+  assert.deepEqual(
+    filterCertificatesByCategory(sample, 'Course').map((c) => c.id),
+    ['c3'],
+  );
+  assert.deepEqual(
+    filterCertificatesByCategory(sample, 'Hackathon').map((c) => c.id),
+    ['c4'],
+  );
+  assert.deepEqual(
+    filterCertificatesByCategory(sample, 'Workshop').map((c) => c.id),
+    ['c5'],
+  );
 });
 
 

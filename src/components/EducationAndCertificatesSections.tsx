@@ -15,8 +15,12 @@ import {
   EDUCATION_MILESTONES,
   type CertificateItem,
 } from '../data/portfolioData';
+import type { CertificateCategoryFilter } from '../utils/cameraPath';
 
 interface EducationAndCertificatesProps {
+  filteredCertificates: CertificateItem[];
+  certCategoryFilter: CertificateCategoryFilter;
+  onChangeCertCategoryFilter: (filter: CertificateCategoryFilter) => void;
   activeCertIndex: number;
   autoSpin: boolean;
   resumeRemainingSec: number;
@@ -33,6 +37,9 @@ interface EducationAndCertificatesProps {
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function EducationAndCertificatesSections({
+  filteredCertificates,
+  certCategoryFilter,
+  onChangeCertCategoryFilter,
   activeCertIndex,
   autoSpin,
   resumeRemainingSec,
@@ -47,18 +54,14 @@ export function EducationAndCertificatesSections({
 }: EducationAndCertificatesProps) {
   const [showAllEduDetails, setShowAllEduDetails] = useState(true);
   const [showAllCertsGrid, setShowAllCertsGrid] = useState(false);
-  const [certCategoryFilter, setCertCategoryFilter] = useState<
-    'All' | CertificateItem['category']
-  >('All');
 
-  const currentCert = CERTIFICATES[activeCertIndex] || CERTIFICATES[0];
-
-  const indexedCertificates = CERTIFICATES.map((cert, originalIdx) => ({
-    cert,
-    originalIdx,
-  })).filter(
-    ({ cert }) => certCategoryFilter === 'All' || cert.category === certCategoryFilter,
+  const visibleCertificates =
+    filteredCertificates.length > 0 ? filteredCertificates : CERTIFICATES;
+  const safeActiveIdx = Math.min(
+    activeCertIndex,
+    Math.max(0, visibleCertificates.length - 1),
   );
+  const currentCert = visibleCertificates[safeActiveIdx] || CERTIFICATES[0];
 
   return (
     <>
@@ -172,19 +175,52 @@ export function EducationAndCertificatesSections({
             className="lg:col-span-4 pointer-events-auto"
           >
             <div className="rounded-2xl bg-white/90 dark:bg-[#120D1D]/88 border border-purple-200 dark:border-[#6B21A8]/55 p-4 sm:p-6 shadow-xl">
-            <h2 className="float-chip font-display text-3xl sm:text-4xl font-bold text-[#C026D3] dark:text-[#FF32C8]">
-              Certificates
-            </h2>
+            <div className="float-chip flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#C026D3] dark:text-[#FF32C8]">
+                Certificates
+              </h2>
+              <span className="font-mono text-xs text-[#B45309] dark:text-[#D9A441] tabular-nums">
+                {visibleCertificates.length} of {CERTIFICATES.length} Verified
+              </span>
+            </div>
             <p className="mt-1.5 text-sm text-[#483C61] dark:text-[#C9BEDB]">
               Continuous 360° automatic showcase across {CERTIFICATES.length} verified internships, courses, hackathons, and workshops. Stop manually anytime — rotation automatically resumes after 5 seconds.
             </p>
+
+            {/* Category Filter Tabs (Matching Skills Section) */}
+            <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Certificate category filter">
+              {(['All', 'Internship', 'Course', 'Hackathon', 'Workshop'] as const).map(
+                (cat) => {
+                  const count =
+                    cat === 'All'
+                      ? CERTIFICATES.length
+                      : CERTIFICATES.filter((c) => c.category === cat).length;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      aria-pressed={certCategoryFilter === cat}
+                      onClick={() => onChangeCertCategoryFilter(cat)}
+                      className={`px-3 py-1 rounded-full text-xs font-medium border transition-all cursor-pointer whitespace-nowrap ${
+                        certCategoryFilter === cat
+                          ? 'border-[#FF32C8] bg-gradient-to-r from-[#7E22CE] to-[#C026D3] text-white shadow-sm'
+                          : 'border-purple-200 dark:border-[#30104F] bg-purple-50 dark:bg-[#17131D] text-[#483C61] dark:text-[#C9BEDB] hover:border-[#FF32C8]'
+                      }`}
+                    >
+                      {cat} ({count})
+                    </button>
+                  );
+                },
+              )}
+            </div>
+
             <div className="mt-4 flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setShowAllCertsGrid((v) => !v)}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-[#7E22CE] to-[#E11D9C] text-white hover:brightness-110 hover:-translate-y-0.5 transition-all cursor-pointer"
               >
-                {showAllCertsGrid ? 'Hide Gallery Grid' : `View All (${CERTIFICATES.length})`}
+                {showAllCertsGrid ? 'Hide Gallery Grid' : `View All (${visibleCertificates.length})`}
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
               <button
@@ -221,15 +257,17 @@ export function EducationAndCertificatesSections({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <h3 className="font-display text-lg font-bold text-[#140F1F] dark:text-white">
-                    Verified Credentials ({indexedCertificates.length})
+                    {certCategoryFilter === 'All'
+                      ? `Verified Credentials (${visibleCertificates.length})`
+                      : `${certCategoryFilter} Certificates (${visibleCertificates.length})`}
                   </h3>
-                  <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Certificate category filter">
+                  <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Certificate drawer category filter">
                     {(['All', 'Internship', 'Course', 'Hackathon', 'Workshop'] as const).map(
                       (cat) => (
                         <button
                           key={cat}
                           type="button"
-                          onClick={() => setCertCategoryFilter(cat)}
+                          onClick={() => onChangeCertCategoryFilter(cat)}
                           className={`px-2.5 py-1 rounded-full text-xs font-medium border cursor-pointer ${
                             certCategoryFilter === cat
                               ? 'border-[#FF32C8] bg-[#7E22CE] text-white'
@@ -250,13 +288,13 @@ export function EducationAndCertificatesSections({
                   </div>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-h-[48dvh] overflow-y-auto pr-1">
-                  {indexedCertificates.map(({ cert, originalIdx }) => (
+                  {visibleCertificates.map((cert, idx) => (
                     <button
                       key={cert.id}
                       type="button"
                       onClick={() => {
                         setShowAllCertsGrid(false);
-                        onInspectCertificate(originalIdx);
+                        onInspectCertificate(idx);
                       }}
                       className="text-left rounded-xl border border-purple-200 dark:border-[#30104F] bg-purple-50/70 dark:bg-[#17131D] p-2.5 hover:border-[#FF32C8] transition-[transform,border-color] duration-200 cursor-pointer"
                     >
@@ -288,7 +326,7 @@ export function EducationAndCertificatesSections({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="float-chip float-delay-1">
                 <p className="font-mono text-xs text-[#B45309] dark:text-[#D9A441] tabular-nums">
-                  {String(activeCertIndex + 1).padStart(2, '0')} / {String(CERTIFICATES.length).padStart(2, '0')} · {currentCert.category} · {currentCert.date}
+                  {String(safeActiveIdx + 1).padStart(2, '0')} / {String(visibleCertificates.length).padStart(2, '0')} · {currentCert.category} · {currentCert.date}
                   {!autoSpin && resumeRemainingSec > 0
                     ? ` · Manual Pause (Auto-360° in ${resumeRemainingSec}s)`
                     : ' · Auto-360° Active'}
@@ -332,7 +370,7 @@ export function EducationAndCertificatesSections({
                 </button>
                 <button
                   type="button"
-                  onClick={() => onInspectCertificate(activeCertIndex)}
+                  onClick={() => onInspectCertificate(safeActiveIdx)}
                   className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-xs font-semibold bg-[#D9A441] text-[#08070D] hover:bg-[#e5b557] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Maximize2 className="w-4 h-4" />
@@ -342,20 +380,22 @@ export function EducationAndCertificatesSections({
             </div>
 
             <div className="mt-4 pt-3 border-t border-purple-200 dark:border-[#30104F]/60 flex items-center gap-2 overflow-x-auto pb-1">
-              {indexedCertificates.map(({ cert, originalIdx }) => {
-                const isFront = originalIdx === activeCertIndex;
+              {visibleCertificates.map((cert, idx) => {
+                const isFront = idx === safeActiveIdx;
                 return (
                   <button
                     key={cert.id}
                     type="button"
-                    onClick={() => onFocusCertificate(originalIdx)}
+                    onClick={() => onFocusCertificate(idx)}
                     className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-[transform,border-color] duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                       isFront
                         ? 'border-[#FF32C8] bg-gradient-to-r from-[#7E22CE] to-[#C026D3] text-white'
                         : 'border-purple-200 dark:border-[#30104F]/60 bg-purple-50 dark:bg-[#17131D] text-[#483C61] dark:text-[#C9BEDB] hover:border-[#FF32C8]'
                     }`}
                   >
-                    {cert.title}
+                    {cert.category === 'Internship'
+                      ? `${cert.title} · ${cert.provider}`
+                      : cert.title}
                   </button>
                 );
               })}

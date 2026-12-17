@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { PROFILE } from '../data/portfolioData';
-import { loadKeyedDarkPortraitTexture, type KeyedStudioAsset } from '../utils/imageMatte';
+import { loadFramedPortraitTexture, type KeyedStudioAsset } from '../utils/imageMatte';
 import { getPhotoThemeConfig, type PhotoThemeConfig, type PhotoThemeId } from '../utils/photoThemes';
 
 interface ThemedPhotoStageProps {
@@ -68,19 +68,6 @@ function createThemedAuraTexture(
     ctx.stroke();
   }
 
-  // Glowing concentric theme halo ring behind subject
-  ctx.strokeStyle = cfg.primaryHex;
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.arc(w * 0.5, h * 0.34, 152, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.strokeStyle = cfg.rimHex;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(w * 0.5, h * 0.34, 174, 0.25, Math.PI * 1.75);
-  ctx.stroke();
-
   // Outer sleek tech frame border + corner brackets
   ctx.strokeStyle = cfg.primaryHex;
   ctx.lineWidth = 6;
@@ -131,7 +118,7 @@ export function ThemedPhotoStage({
   isLight = false,
   reducedMotion = false,
   orbitSpin = true,
-  showHaloRing = true,
+  showHaloRing = false,
 }: ThemedPhotoStageProps) {
   const { gl, invalidate } = useThree();
   const groupRef = useRef<THREE.Group>(null);
@@ -162,7 +149,7 @@ export function ThemedPhotoStage({
   useEffect(() => {
     let active = true;
     const maxAniso = Math.min(gl.capabilities.getMaxAnisotropy(), 8);
-    loadKeyedDarkPortraitTexture(PROFILE.photoUrl, maxAniso)
+    loadFramedPortraitTexture(PROFILE.photoUrl, maxAniso)
       .then((res) => {
         if (!active) return;
         setAsset(res);
@@ -198,9 +185,10 @@ export function ThemedPhotoStage({
     }
   });
 
-  const portraitWidth = asset ? height * asset.aspectRatio : height * 0.58;
-  const frameWidth = Math.max(portraitWidth + 0.52, 2.05);
   const frameHeight = height + 0.28;
+  const innerPhotoHeight = frameHeight - 0.56;
+  const portraitWidth = asset ? innerPhotoHeight * asset.aspectRatio : innerPhotoHeight * 0.75;
+  const frameWidth = Math.max(portraitWidth + 0.34, 2.25);
 
   return (
     <group ref={groupRef}>
@@ -215,8 +203,8 @@ export function ThemedPhotoStage({
         />
       </mesh>
 
-      {/* Themed Holographic Backdrop Frame */}
-      <group ref={backdropRef} position={[0, height * 0.5 + 0.05, -0.14]}>
+      {/* Themed Holographic Backdrop Frame & Framed Portrait */}
+      <group ref={backdropRef} position={[0, height * 0.5 + 0.05, -0.06]}>
         <mesh castShadow>
           <boxGeometry args={[frameWidth + 0.14, frameHeight + 0.14, 0.09]} />
           <meshStandardMaterial
@@ -241,21 +229,17 @@ export function ThemedPhotoStage({
             roughness={0.25}
           />
         </mesh>
+        {asset && (
+          <mesh position={[0, -0.13, 0.065]}>
+            <planeGeometry args={[portraitWidth, innerPhotoHeight]} />
+            <meshBasicMaterial
+              map={asset.texture}
+              toneMapped={false}
+              side={THREE.DoubleSide}
+            />
+          </mesh>
+        )}
       </group>
-
-      {/* Keyed Full-Body Portrait Floating Cleanly Ahead of Themed Aura */}
-      {asset && (
-        <mesh position={[0, height * 0.5, 0.12]}>
-          <planeGeometry args={[portraitWidth, height]} />
-          <meshBasicMaterial
-            map={asset.texture}
-            transparent
-            alphaTest={0.08}
-            toneMapped={false}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
-      )}
 
       {/* Orbiting Metallic Theme Halo Ring */}
       {showHaloRing && (

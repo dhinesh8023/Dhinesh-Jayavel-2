@@ -461,3 +461,54 @@ export function loadKeyedDarkPortraitDataUrl(url: string): Promise<string> {
   cachedDataUrls.set(url, promise);
   return promise;
 }
+
+/**
+ * Loads a natural framed portrait photograph (such as outdoor photography with dark vehicles)
+ * without running dark-backdrop flood-fill so dark details remain completely intact.
+ */
+export function loadFramedPortraitTexture(
+  url: string,
+  maxAnisotropy = 8,
+): Promise<KeyedStudioAsset> {
+  const cacheKey = `framed-portrait:${url}`;
+  const existing = cachedAssets.get(cacheKey);
+  if (existing) return existing;
+
+  const promise = new Promise<KeyedStudioAsset>((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = w;
+        outCanvas.height = h;
+        const outCtx = outCanvas.getContext('2d');
+        if (!outCtx) {
+          reject(new Error('2D context unavailable'));
+          return;
+        }
+        outCtx.drawImage(img, 0, 0, w, h);
+
+        const texture = new THREE.CanvasTexture(outCanvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = maxAnisotropy;
+        texture.needsUpdate = true;
+
+        resolve({
+          texture,
+          aspectRatio: w / Math.max(1, h),
+        });
+      } catch (err) {
+        reject(err);
+      }
+    };
+    img.onerror = () => reject(new Error(`Failed to load portrait image: ${url}`));
+    img.src = url;
+  });
+
+  cachedAssets.set(cacheKey, promise);
+  return promise;
+}
